@@ -3,172 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freelancer Client Kit — Run your freelance business from one place</title>
-  <meta name="description" content="A set of Google Sheets and Docs templates that track your clients, send proposals, chase invoices and show your monthly income." />
+  <title>Freelancer Kit — Manage Your Business</title>
+  <meta name="description" content="Google Sheets and Docs templates for tracking clients, proposals, invoices, and income." />
   <style>
-    :root {
-      --bg: #ffffff;
-      --bg-subtle: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --primary: #0f172a;
-      --primary-hover: #1e293b;
-      --accent: #059669;
-      --accent-soft: #ecfdf5;
-      --badge-due: #fef3c7;
-      --badge-due-text: #92400e;
-      --badge-paid: #dcfce7;
-      --badge-paid-text: #166534;
-      --badge-overdue: #fee2e2;
-      --badge-overdue-text: #991b1b;
-      --radius: 12px;
-      --max-width: 1080px;
-    }
+    :root { --bg: #fff; --sub: #f8fafc; --txt: #0f172a; --mut: #475569; --brd: #e2e8f0; --acc: #059669; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .brand { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
-      transition: all 0.15s ease; cursor: pointer; border: 1px solid transparent;
-    }
-    .btn-sm { padding: 8px 16px; font-size: 0.875rem; }
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
-    .btn-accent { background: var(--accent); color: #ffffff; }
-    .btn-accent:hover { background: #047857; transform: translateY(-1px); }
-    .btn-outline { background: #ffffff; color: var(--text); border-color: var(--border); }
-    .btn-outline:hover { background: var(--bg-subtle); border-color: #cbd5e1; }
-    .hero { padding: 72px 0 64px; text-align: center; }
-    .eyebrow {
-      display: inline-block; background: var(--accent-soft); color: var(--accent);
-      font-weight: 600; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.35rem); line-height: 1.15; letter-spacing: -0.03em;
-      max-width: 820px; margin: 0 auto 20px; font-weight: 800;
-    }
-    .hero p.lead { font-size: 1.15rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 32px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
-    .microcopy { font-size: 0.875rem; color: var(--text-muted); }
-    .preview-wrapper { margin: 48px auto 0; max-width: 760px; text-align: left; }
-    .mockup-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.08); overflow: hidden;
-    }
-    .mockup-header {
-      background: var(--bg-subtle); padding: 12px 18px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
-    }
-    .window-dots { display: flex; gap: 6px; }
-    .window-dots span { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
-    .mockup-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-    .mockup-table th, .mockup-table td { padding: 14px 20px; border-bottom: 1px solid var(--border); text-align: left; }
-    .mockup-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); background: #fcfcfd; }
-    .mockup-table tr:last-child td { border-bottom: none; }
-    .status-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
-    .pill-due { background: var(--badge-due); color: var(--badge-due-text); }
-    .pill-paid { background: var(--badge-paid); color: var(--badge-paid-text); }
-    .pill-overdue { background: var(--badge-overdue); color: var(--badge-overdue-text); }
-    .mockup-caption { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 12px; }
-    section { padding: 72px 0; }
-    section.alt-bg { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-header { text-align: center; max-width: 640px; margin: 0 auto 48px; }
-    .section-header h2 { font-size: clamp(1.75rem, 3vw, 2.35rem); letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 12px; }
-    .section-header p { color: var(--text-muted); font-size: 1.05rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; letter-spacing: -0.01em; }
-    .card p { color: var(--text-muted); font-size: 0.95rem; }
-    .pricing-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 32px 28px; display: flex; flex-direction: column; position: relative;
-    }
-    .pricing-card.featured { border: 2px solid var(--accent); box-shadow: 0 16px 36px -12px rgba(5, 150, 105, 0.16); }
-    .best-value {
-      position: absolute; top: -13px; left: 28px; background: var(--accent); color: #ffffff;
-      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 999px;
-    }
-    .tier-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
-    .price { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px; }
-    .price-note { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px; }
-    .feature-list { list-style: none; margin-bottom: 28px; flex-grow: 1; }
-    .feature-list li { padding: 8px 0; font-size: 0.95rem; display: flex; align-items: flex-start; gap: 10px; border-bottom: 1px solid #f1f5f9; }
-    .feature-list li:last-child { border-bottom: none; }
-    .check { color: var(--accent); font-weight: 700; }
-    .faq-list { max-width: 740px; margin: 0 auto; display: grid; gap: 16px; }
-    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 26px; }
-    .faq-item h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .faq-item p { color: var(--text-muted); font-size: 0.95rem; }
-    .cta-box { background: var(--primary); color: #ffffff; border-radius: 16px; padding: 56px 32px; text-align: center; }
-    .cta-box h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); letter-spacing: -0.025em; margin-bottom: 24px; }
-    footer { padding: 36px 0 48px; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
-    footer a { text-decoration: underline; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: var(--txt); background: var(--bg); line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--brd); z-index: 10; }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 64px; font-weight: 700; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: .95rem; border: 1px solid var(--brd); }
+    .btn-acc { background: var(--acc); color: #fff; border-color: var(--acc); }
+    .btn-drk { background: var(--txt); color: #fff; border-color: var(--txt); }
+    .hero { text-align: center; padding: 64px 0 48px; }
+    .tag { display: inline-block; background: #ecfdf5; color: var(--acc); padding: 4px 12px; border-radius: 99px; font-size: .85rem; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; max-width: 760px; margin: 0 auto 16px; }
+    .lead { color: var(--mut); font-size: 1.1rem; max-width: 620px; margin: 0 auto 28px; }
+    .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .note { font-size: .85rem; color: var(--mut); }
+    .box { max-width: 720px; margin: 40px auto 0; border: 1px solid var(--brd); border-radius: 12px; overflow: hidden; text-align: left; }
+    .box-top { background: var(--sub); padding: 10px 16px; font-size: .85rem; font-weight: 600; color: var(--mut); border-bottom: 1px solid var(--brd); }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--brd); text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    .pill { padding: 2px 10px; border-radius: 99px; font-size: .8rem; font-weight: 600; }
+    .due { background: #fef3c7; color: #92400e; }
+    .paid { background: #dcfce7; color: #166534; }
+    .over { background: #fee2e2; color: #991b1b; }
+    section { padding: 64px 0; }
+    .alt { background: var(--sub); border-top: 1px solid var(--brd); border-bottom: 1px solid var(--brd); }
+    h2 { text-align: center; font-size: 2rem; margin-bottom: 12px; }
+    .sub-p { text-align: center; color: var(--mut); max-width: 580px; margin: 0 auto 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: #fff; border: 1px solid var(--brd); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--mut); font-size: .95rem; }
+    .feat { border: 2px solid var(--acc); }
+    .price { font-size: 2.25rem; font-weight: 800; margin: 8px 0 4px; }
+    ul { list-style: none; margin: 18px 0 24px; flex-grow: 1; }
+    li { padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: .95rem; }
+    li:last-child { border: none; }
+    .faq { max-width: 700px; margin: 0 auto; display: grid; gap: 14px; }
+    .cta { background: var(--txt); color: #fff; border-radius: 14px; padding: 48px 24px; text-align: center; }
+    .cta h2 { margin-bottom: 20px; }
+    footer { text-align: center; padding: 32px 20px; color: var(--mut); font-size: .9rem; }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="container nav">
-      <a href="#" class="brand"><span class="brand-dot"></span>Freelancer Client Kit</a>
-      <a href="#pricing" class="btn btn-primary btn-sm">Get the kit</a>
+    <div class="wrap nav">
+      <a href="#">Freelancer Kit</a>
+      <a href="#pricing" class="btn btn-drk">Get the kit</a>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Templates for freelancers</span>
-        <h1>Run your freelance business from one place, not twelve tabs.</h1>
-        <p class="lead">The Freelancer Client Kit is a set of Google Sheets and Docs templates that track your clients, send proposals, chase invoices and show your monthly income. Copy it, fill it in, and start today.</p>
-        <div class="hero-actions">
-          <a href="#pricing" class="btn btn-accent">Get the Complete Kit for R510</a>
-          <a href="#inside" class="btn btn-outline">See what's inside</a>
+      <div class="wrap">
+        <span class="tag">Templates for freelancers</span>
+        <h1>Manage your freelance business in one simple workspace.</h1>
+        <p class="lead">Use ready-made Google Sheets and Docs to organize leads, build proposals, track payments, and monitor monthly revenue.</p>
+        <div class="btns">
+          <a href="#pricing" class="btn btn-acc">Get Complete Kit — R510</a>
+          <a href="#inside" class="btn">Explore templates</a>
         </div>
-        <p class="microcopy">Works in free Google Sheets and Docs. One payment, no subscription. 7-day refund.</p>
+        <p class="note">Runs on free Google accounts. Single payment, 7-day refund guarantee.</p>
 
-        <div class="preview-wrapper">
-          <div class="mockup-card">
-            <div class="mockup-header">
-              <span>Client tracker</span>
-              <div class="window-dots"><span></span><span></span><span></span></div>
-            </div>
-            <table class="mockup-table">
-              <thead>
-                <tr><th>Client</th><th>Next action</th><th>Invoice</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Sample client A</td><td>Send proposal</td><td><span class="status-pill pill-due">Due</span></td></tr>
-                <tr><td>Sample client B</td><td>Kickoff call</td><td><span class="status-pill pill-paid">Paid</span></td></tr>
-                <tr><td>Sample client C</td><td>Follow up</td><td><span class="status-pill pill-overdue">Overdue</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="mockup-caption">Illustration of the layout. Your kit opens as an editable copy in your own Google account.</p>
+        <div class="box">
+          <div class="box-top">Client Tracker Preview</div>
+          <table>
+            <thead><tr><th>Client</th><th>Next Step</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Client A</td><td>Send quote</td><td><span class="pill due">Due</span></td></tr>
+              <tr><td>Client B</td><td>Project kickoff</td><td><span class="pill paid">Paid</span></td></tr>
+              <tr><td>Client C</td><td>Payment reminder</td><td><span class="pill over">Overdue</span></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <section class="alt-bg">
-      <div class="container">
-        <div class="section-header">
-          <h2>Admin eats the hours you could be billing</h2>
+    <section class="alt">
+      <div class="wrap">
+        <h2>Stop losing billable hours to busywork</h2>
+        <p class="sub-p">Keep every client detail, quote, and payment status organized without complex tools.</p>
+        <div class="grid">
+          <div class="card"><h3>Spot unpaid bills</h3><p>View outstanding balances and aging invoices in a single dashboard.</p></div>
+          <div class="card"><h3>Send quotes faster</h3><p>Customize structured proposal templates in minutes instead of starting blank.</p></div>
+          <div class="card"><h3>Track real earnings</h3><p>Review revenue totals by month and client to focus on profitable work.</p></div>
+          <div class="card"><h3>Zero learning curve</h3><p>Built inside familiar Google Sheets and Docs with no monthly software fees.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inside">
+      <div class="wrap">
+        <h2>Included in the kit</h2>
+        <p class="sub-p">Copy the files straight into your personal Google Drive and start customizing.</p>
+        <div class="grid">
+          <div class="card"><h3>Lead & Client Tracker</h3><p>Organize contacts, project stages, and next follow-up dates.</p></div>
+          <div class="card"><h3>Automated Invoice Log</h3><p>Record billed amounts and automatically highlight overdue payments.</p></div>
+          <div class="card"><h3>Project Proposal Doc</h3><p>Editable Google Doc covering deliverables, schedules, and fees.</p></div>
+          <div class="card"><h3>Agreement & Onboarding</h3><p>Starter service agreement outline plus a week-one client checklist.</p></div>
+          <div class="card"><h3>Revenue Summary</h3><p>Visual breakdown of monthly income linked directly to your invoice log.</p></div>
+          <div class="card"><h3>Plus Bundle Bonuses</h3><p>15 outreach email templates, rate calculator, and 12 months of updates.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="alt">
+      <div class="wrap">
+        <h2>Choose your package</h2>
+        <p class="sub-p">One-time purchase in ZAR. Yours to edit forever, backed by a 7-day refund.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Starter Tracker</h3>
+            <div class="price">R210</div>
+            <p class="note">One-time payment (ZAR)</p>
+            <ul>
+              <li>✓ Lead & Client Tracker</li>
+              <li>✓ Automated Invoice Log</li>
+            </ul>
+            <a href="PASTE_YOUR_R210_PAYMENT_LINK_HERE" class="btn">Buy Starter — R210</a>
+          </div>
+
+          <div class="card feat">
+            <span class="tag">Most Popular</span>
+            <h3>Complete Client Kit</h3>
+            <div class="price">R510</div>
+            <p class="note">One-time payment (ZAR)</p>
+            <ul>
+              <li>✓ Everything in Starter</li>
+              <li>✓ Project Proposal Doc</li>
+              <li>✓ Starter Service Agreement</li>
+              <li>✓ Client Onboarding Checklist</li>
+              <li>✓ Revenue Summary</li>
+            </ul>
+            <a href="PASTE_YOUR_R510_PAYMENT_LINK_HERE" class="btn btn-acc">Buy Complete — R510</a>
+          </div>
+
+          <div class="card">
+            <h3>Kit Plus</h3>
+            <div class="price">R860</div>
+            <p class="note">One-time payment (ZAR)</p>
+            <ul>
+              <li>✓ Everything in Complete</li>
+              <li>✓ 15 Client Email Templates</li>
+              <li>✓ Freelance Rate Calculator</li>
+              <li>✓ 1 Year of Template Updates</li>
+            </ul>
+            <a href="PASTE_YOUR_R860_PAYMENT_LINK_HERE" class="btn btn-drk">Buy Kit Plus — R860</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Common questions</h2>
+        <div class="faq">
+          <div class="card"><h3>Are paid subscriptions required?</h3><p>No, all templates work with a standard free Google account.</p></div>
+          <div class="card"><h3>Can I customize colors and text?</h3><p>Yes, you receive full edit access to adapt every file to your brand.</p></div>
+          <div class="card"><h3>Does the agreement count as legal advice?</h3><p>No, it is a general template—consult a legal professional for formal review.</p></div>
+          <div class="card"><h3>How do refunds work?</h3><p>Contact us within 7 days of purchase for a full refund if you are not satisfied.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta">
+          <h2>Focus on client delivery, not spreadsheets</h2>
